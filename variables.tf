@@ -4,11 +4,17 @@ Map of data_share_dataset_blob_storage_lookup, attributes below
 Required:
     - data_share_id
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     data_share_id = string
     name          = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
